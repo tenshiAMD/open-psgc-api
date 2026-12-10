@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    env:
+      OUTPUT_PATH: ${{ vars.OUTPUT_PATH || './public/downloaded-file.json' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download external file
+        env:
+          FILE_URL: ${{ secrets.FILE_URL }}
+          API_TOKEN: ${{ secrets.API_TOKEN }} # Optional: remove if URL is public
+        run: |
+          mkdir -p "$(dirname "$OUTPUT_PATH")"
+          curl -fSL -H "Authorization: Bearer $API_TOKEN" "$FILE_URL" -o "$OUTPUT_PATH"
+
+      - name: Verify downloaded file is not blank
+        run: |
+          if [ ! -s "$OUTPUT_PATH" ] || [ -z "$(tr -d '[:space:]' < "$OUTPUT_PATH")" ]; then
+            echo "Error: $OUTPUT_PATH is missing, empty, or contains only whitespace."
+            exit 1
+          fi
+
+      - name: Build project
+        run: npm run build -- "$OUTPUT_PATH"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

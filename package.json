@@ -1,0 +1,36 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node index.js",
+    "start": "npx serve public",
+    "generateJson": "node src/psgcGenerator.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tenshiAMD/open-psgc-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/tenshiAMD/open-psgc-api/issues"
+  },
+  "homepage": "https://github.com/tenshiAMD/open-psgc-api#readme",
+  "dependencies": {
+    "csvtojson": "^2.0.10",
+    "file-system": "^2.2.2",
+    "gzip-cli": "^1.1.1",
+    "ramda": "^0.26.1",
+    "title-case": "^3.0.2"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "serve": "^14.2.8"
+  }
+}
