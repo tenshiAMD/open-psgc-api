@@ -1,22 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark-mode"> 
 <head>
-  <meta charset="UTF-8">
-  <title>API Documentation</title>
-  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
-  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js" crossorigin></script>
-  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-standalone-preset.js" crossorigin></script>
+  <meta charset="UTF-8" class="dark-mode">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive API documentation for the Open API for Philippine Standard Geographic Code (PSGC).">
+
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' https://unpkg.com;
+    style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net;
+    connect-src 'self' https://unpkg.com https://cdn.jsdelivr.net;
+    img-src 'self' data:;
+    font-src 'self' data:;
+    object-src 'none';
+    base-uri 'self';
+    form-action 'none';
+  ">
+
+  <title>API Documentation | Open API for PSGC</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui.css"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swagger-ui-themes@3.0.1/themes/3.x/theme-newspaper.min.css"
+    crossorigin="anonymous"
+  />
+
+  <style>
+    html { box-sizing: border-box; overflow-y: scroll; }
+    *, *:before, *:after { box-sizing: inherit; }
+    body { margin: 0; background: #fafafa; }
+  </style>
 </head>
 <body>
   <div id="swagger-ui"></div>
-  <script src="https://unpkg.com"></script>
-  <script>
-    window.onload = () => {
-      window.ui = SwaggerUIBundle({
-        url: './docs.json',
-        dom_id: '#swagger-ui',
-      });
-    };
-  </script>
+
+  <script src="https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui-bundle.js" crossorigin="anonymous" defer></script>
+  <script src="https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui-standalone-preset.js" crossorigin="anonymous" defer></script>
+  <script src="./src/swagger-init.js" defer></script>
 </body>
 </html>

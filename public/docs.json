@@ -1,38 +1,60 @@
 {
-  "openapi": "3.0.0",
+  "openapi": "3.1.0",
   "info": {
     "title": "Open API for PSGC",
-    "description": "Updated as of Third Quarter of 2026 (Q3 2026). Reference: https://psa.gov.ph/classification/psgc/ .<br/><br/><a href='https://github.com/tenshiAMD/open-psgc-api/issues' target='_blank'>Contact Us</a>",
-    "version": "1.0.0"
+    "summary": "Static REST-like JSON API for the Philippine Standard Geographic Code (PSGC)",
+    "description": "Updated as of Third Quarter of 2026 (Q3 2026). Data sourced from the [Philippine Statistics Authority (PSA)](https://psa.gov.ph/classification/psgc/).\n\n### Usage Notes\n- **Pretty URLs** (e.g., `/regions`) serve HTML-wrapped JSON.\n- **Direct JSON** (e.g., `/regions.json`) returns raw `application/json` payloads.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "GitHub Issues",
+      "url": "https://github.com/tenshiAMD/open-psgc-api/issues"
+    }
   },
   "servers": [
     {
-      "url": "https://github.com/tenshiAMD/open-psgc-api"
+      "url": "https://tenshiamd.github.io/open-psgc-api",
+      "description": "GitHub Pages Production Server"
     }
   ],
   "tags": [
-    {
-      "name": "API",
-      "description": "Pretty URL calls"
-    },
-    {
-      "name": "API JSON",
-      "description": "Alternative JSON calls"
-    }
+    { "name": "Island Groups", "description": "Luzon, Visayas, and Mindanao" },
+    { "name": "Regions", "description": "Administrative regions (e.g., NCR, Region I)" },
+    { "name": "Provinces", "description": "Provinces across the Philippines" },
+    { "name": "Districts", "description": "Geographic districts (primarily NCR)" },
+    { "name": "Cities", "description": "Component, Independent Component, and Highly Urbanized Cities" },
+    { "name": "Municipalities", "description": "Municipalities" },
+    { "name": "Cities & Municipalities", "description": "Combined cities and municipalities endpoints" },
+    { "name": "Sub-Municipalities", "description": "Sub-municipalities (e.g., City of Manila districts)" },
+    { "name": "Barangays", "description": "Smallest administrative divisions" }
   ],
   "paths": {
-    "/island_groups/": {
+    "/island_groups": {
       "get": {
-        "tags": ["API"],
+        "tags": ["Island Groups"],
+        "summary": "List all island groups (HTML)",
+        "operationId": "getIslandGroupsHtml",
         "responses": {
           "200": { "$ref": "#/components/responses/HtmlIslandGroupList" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
-    "/island_groups/{islandGroupCode}/": {
+    "/island_groups.json": {
       "get": {
-        "tags": ["API"],
+        "tags": ["Island Groups"],
+        "summary": "List all island groups (JSON)",
+        "operationId": "getIslandGroupsJson",
+        "responses": {
+          "200": { "$ref": "#/components/responses/JsonIslandGroupList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+    "/island_groups/{islandGroupCode}": {
+      "get": {
+        "tags": ["Island Groups"],
+        "summary": "Get an island group by code (HTML)",
+        "operationId": "getIslandGroupHtml",
         "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/HtmlIslandGroup" },
@@ -40,462 +62,11 @@
         }
       }
     },
-    "/island_groups/{islandGroupCode}/regions/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlRegionList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/island_groups/{islandGroupCode}/provinces/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlProvinceList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/island_groups/{islandGroupCode}/districts/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlDistrictList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/island_groups/{islandGroupCode}/cities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/island_groups/{islandGroupCode}/municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/island_groups/{islandGroupCode}/cities_municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/island_groups/{islandGroupCode}/sub_municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlSubMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/island_groups/{islandGroupCode}/barangays/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/regions/": {
-      "get": {
-        "tags": ["API"],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlRegionList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/regions/{regionCode}/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlRegion" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/regions/{regionCode}/provinces/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlProvinceList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/regions/{regionCode}/districts/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlDistrictList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/regions/{regionCode}/cities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/regions/{regionCode}/municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/regions/{regionCode}/cities_municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/regions/{regionCode}/sub_municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlSubMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/regions/{regionCode}/barangays/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/provinces/": {
-      "get": {
-        "tags": ["API"],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlProvinceList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/provinces/{provinceCode}/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlProvince" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/provinces/{provinceCode}/cities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/provinces/{provinceCode}/municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/provinces/{provinceCode}/cities_municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/provinces/{provinceCode}/sub_municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlSubMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/provinces/{provinceCode}/barangays/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/districts/": {
-      "get": {
-        "tags": ["API"],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlDistrictList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/districts/{districtCode}/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlDistrict" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/districts/{districtCode}/cities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/districts/{districtCode}/municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/districts/{districtCode}/cities_municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/districts/{districtCode}/sub_municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlSubMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/districts/{districtCode}/barangays/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/municipalities/{municipalityCode}/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/municipalityCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlMunicipality" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/municipalities/{municipalityCode}/barangays/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/municipalityCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/sub_municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlSubMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/sub_municipalities/{subMunicipalityCode}/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/subMunicipalityCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlSubMunicipality" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/sub_municipalities/{subMunicipalityCode}/barangays/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/subMunicipalityCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/cities/": {
-      "get": {
-        "tags": ["API"],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/cities/{cityCode}/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/cityCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCity" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/cities/{cityCode}/barangays/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/cityCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/cities_municipalities/": {
-      "get": {
-        "tags": ["API"],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityMunicipalityList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/cities_municipalities/{cityOrMunicipalityCode}/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/cityOrMunicipalityCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlCityMunicipality" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/cities_municipalities/{cityOrMunicipalityCode}/barangays/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/cityOrMunicipalityCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/barangays/": {
-      "get": {
-        "tags": ["API"],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/barangays/{barangayCode}/": {
-      "get": {
-        "tags": ["API"],
-        "parameters": [{ "$ref": "#/components/parameters/barangayCode" }],
-        "responses": {
-          "200": { "$ref": "#/components/responses/HtmlBarangay" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
-    "/island_groups.json": {
-      "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
-        "responses": {
-          "200": { "$ref": "#/components/responses/JsonIslandGroupList" },
-          "404": { "$ref": "#/components/responses/NotFound" }
-        }
-      }
-    },
     "/island_groups/{islandGroupCode}.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Island Groups"],
+        "summary": "Get an island group by code (JSON)",
+        "operationId": "getIslandGroupJson",
         "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonIslandGroup" },
@@ -503,10 +74,23 @@
         }
       }
     },
+    "/island_groups/{islandGroupCode}/regions": {
+      "get": {
+        "tags": ["Island Groups"],
+        "summary": "List regions in an island group (HTML)",
+        "operationId": "getIslandGroupRegionsHtml",
+        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlRegionList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/island_groups/{islandGroupCode}/regions.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Island Groups"],
+        "summary": "List regions in an island group (JSON)",
+        "operationId": "getIslandGroupRegionsJson",
         "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonRegionList" },
@@ -514,10 +98,23 @@
         }
       }
     },
+    "/island_groups/{islandGroupCode}/provinces": {
+      "get": {
+        "tags": ["Island Groups"],
+        "summary": "List provinces in an island group (HTML)",
+        "operationId": "getIslandGroupProvincesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlProvinceList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/island_groups/{islandGroupCode}/provinces.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Island Groups"],
+        "summary": "List provinces in an island group (JSON)",
+        "operationId": "getIslandGroupProvincesJson",
         "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonProvinceList" },
@@ -525,10 +122,23 @@
         }
       }
     },
+    "/island_groups/{islandGroupCode}/districts": {
+      "get": {
+        "tags": ["Island Groups"],
+        "summary": "List districts in an island group (HTML)",
+        "operationId": "getIslandGroupDistrictsHtml",
+        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlDistrictList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/island_groups/{islandGroupCode}/districts.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Island Groups"],
+        "summary": "List districts in an island group (JSON)",
+        "operationId": "getIslandGroupDistrictsJson",
         "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonDistrictList" },
@@ -536,10 +146,23 @@
         }
       }
     },
+    "/island_groups/{islandGroupCode}/cities": {
+      "get": {
+        "tags": ["Island Groups"],
+        "summary": "List cities in an island group (HTML)",
+        "operationId": "getIslandGroupCitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/island_groups/{islandGroupCode}/cities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Island Groups"],
+        "summary": "List cities in an island group (JSON)",
+        "operationId": "getIslandGroupCitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityList" },
@@ -547,10 +170,23 @@
         }
       }
     },
+    "/island_groups/{islandGroupCode}/municipalities": {
+      "get": {
+        "tags": ["Island Groups"],
+        "summary": "List municipalities in an island group (HTML)",
+        "operationId": "getIslandGroupMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/island_groups/{islandGroupCode}/municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Island Groups"],
+        "summary": "List municipalities in an island group (JSON)",
+        "operationId": "getIslandGroupMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonMunicipalityList" },
@@ -558,10 +194,23 @@
         }
       }
     },
+    "/island_groups/{islandGroupCode}/cities_municipalities": {
+      "get": {
+        "tags": ["Island Groups"],
+        "summary": "List cities and municipalities in an island group (HTML)",
+        "operationId": "getIslandGroupCitiesMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/island_groups/{islandGroupCode}/cities_municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Island Groups"],
+        "summary": "List cities and municipalities in an island group (JSON)",
+        "operationId": "getIslandGroupCitiesMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityMunicipalityList" },
@@ -569,10 +218,23 @@
         }
       }
     },
+    "/island_groups/{islandGroupCode}/sub_municipalities": {
+      "get": {
+        "tags": ["Island Groups"],
+        "summary": "List sub-municipalities in an island group (HTML)",
+        "operationId": "getIslandGroupSubMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlSubMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/island_groups/{islandGroupCode}/sub_municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Island Groups"],
+        "summary": "List sub-municipalities in an island group (JSON)",
+        "operationId": "getIslandGroupSubMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonSubMunicipalityList" },
@@ -580,10 +242,23 @@
         }
       }
     },
+    "/island_groups/{islandGroupCode}/barangays": {
+      "get": {
+        "tags": ["Island Groups"],
+        "summary": "List barangays in an island group (HTML)",
+        "operationId": "getIslandGroupBarangaysHtml",
+        "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/island_groups/{islandGroupCode}/barangays.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Island Groups"],
+        "summary": "List barangays in an island group (JSON)",
+        "operationId": "getIslandGroupBarangaysJson",
         "parameters": [{ "$ref": "#/components/parameters/islandGroupCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonBarangayList" },
@@ -591,20 +266,45 @@
         }
       }
     },
+    "/regions": {
+      "get": {
+        "tags": ["Regions"],
+        "summary": "List all regions (HTML)",
+        "operationId": "getRegionsHtml",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlRegionList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/regions.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Regions"],
+        "summary": "List all regions (JSON)",
+        "operationId": "getRegionsJson",
         "responses": {
           "200": { "$ref": "#/components/responses/JsonRegionList" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
+    "/regions/{regionCode}": {
+      "get": {
+        "tags": ["Regions"],
+        "summary": "Get a region by code (HTML)",
+        "operationId": "getRegionHtml",
+        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlRegion" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/regions/{regionCode}.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Regions"],
+        "summary": "Get a region by code (JSON)",
+        "operationId": "getRegionJson",
         "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonRegion" },
@@ -612,10 +312,23 @@
         }
       }
     },
+    "/regions/{regionCode}/provinces": {
+      "get": {
+        "tags": ["Regions"],
+        "summary": "List provinces in a region (HTML)",
+        "operationId": "getRegionProvincesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlProvinceList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/regions/{regionCode}/provinces.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Regions"],
+        "summary": "List provinces in a region (JSON)",
+        "operationId": "getRegionProvincesJson",
         "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonProvinceList" },
@@ -623,10 +336,23 @@
         }
       }
     },
+    "/regions/{regionCode}/districts": {
+      "get": {
+        "tags": ["Regions"],
+        "summary": "List districts in a region (HTML)",
+        "operationId": "getRegionDistrictsHtml",
+        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlDistrictList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/regions/{regionCode}/districts.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Regions"],
+        "summary": "List districts in a region (JSON)",
+        "operationId": "getRegionDistrictsJson",
         "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonDistrictList" },
@@ -634,10 +360,23 @@
         }
       }
     },
+    "/regions/{regionCode}/cities": {
+      "get": {
+        "tags": ["Regions"],
+        "summary": "List cities in a region (HTML)",
+        "operationId": "getRegionCitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/regions/{regionCode}/cities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Regions"],
+        "summary": "List cities in a region (JSON)",
+        "operationId": "getRegionCitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityList" },
@@ -645,10 +384,23 @@
         }
       }
     },
+    "/regions/{regionCode}/municipalities": {
+      "get": {
+        "tags": ["Regions"],
+        "summary": "List municipalities in a region (HTML)",
+        "operationId": "getRegionMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/regions/{regionCode}/municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Regions"],
+        "summary": "List municipalities in a region (JSON)",
+        "operationId": "getRegionMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonMunicipalityList" },
@@ -656,10 +408,23 @@
         }
       }
     },
+    "/regions/{regionCode}/cities_municipalities": {
+      "get": {
+        "tags": ["Regions"],
+        "summary": "List cities and municipalities in a region (HTML)",
+        "operationId": "getRegionCitiesMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/regions/{regionCode}/cities_municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Regions"],
+        "summary": "List cities and municipalities in a region (JSON)",
+        "operationId": "getRegionCitiesMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityMunicipalityList" },
@@ -667,10 +432,23 @@
         }
       }
     },
+    "/regions/{regionCode}/sub_municipalities": {
+      "get": {
+        "tags": ["Regions"],
+        "summary": "List sub-municipalities in a region (HTML)",
+        "operationId": "getRegionSubMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlSubMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/regions/{regionCode}/sub_municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Regions"],
+        "summary": "List sub-municipalities in a region (JSON)",
+        "operationId": "getRegionSubMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonSubMunicipalityList" },
@@ -678,10 +456,23 @@
         }
       }
     },
+    "/regions/{regionCode}/barangays": {
+      "get": {
+        "tags": ["Regions"],
+        "summary": "List barangays in a region (HTML)",
+        "operationId": "getRegionBarangaysHtml",
+        "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/regions/{regionCode}/barangays.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Regions"],
+        "summary": "List barangays in a region (JSON)",
+        "operationId": "getRegionBarangaysJson",
         "parameters": [{ "$ref": "#/components/parameters/regionCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonBarangayList" },
@@ -689,20 +480,45 @@
         }
       }
     },
+    "/provinces": {
+      "get": {
+        "tags": ["Provinces"],
+        "summary": "List all provinces (HTML)",
+        "operationId": "getProvincesHtml",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlProvinceList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/provinces.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Provinces"],
+        "summary": "List all provinces (JSON)",
+        "operationId": "getProvincesJson",
         "responses": {
           "200": { "$ref": "#/components/responses/JsonProvinceList" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
+    "/provinces/{provinceCode}": {
+      "get": {
+        "tags": ["Provinces"],
+        "summary": "Get a province by code (HTML)",
+        "operationId": "getProvinceHtml",
+        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlProvince" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/provinces/{provinceCode}.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Provinces"],
+        "summary": "Get a province by code (JSON)",
+        "operationId": "getProvinceJson",
         "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonProvince" },
@@ -710,10 +526,23 @@
         }
       }
     },
+    "/provinces/{provinceCode}/cities": {
+      "get": {
+        "tags": ["Provinces"],
+        "summary": "List cities in a province (HTML)",
+        "operationId": "getProvinceCitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/provinces/{provinceCode}/cities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Provinces"],
+        "summary": "List cities in a province (JSON)",
+        "operationId": "getProvinceCitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityList" },
@@ -721,10 +550,23 @@
         }
       }
     },
+    "/provinces/{provinceCode}/municipalities": {
+      "get": {
+        "tags": ["Provinces"],
+        "summary": "List municipalities in a province (HTML)",
+        "operationId": "getProvinceMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/provinces/{provinceCode}/municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Provinces"],
+        "summary": "List municipalities in a province (JSON)",
+        "operationId": "getProvinceMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonMunicipalityList" },
@@ -732,10 +574,23 @@
         }
       }
     },
+    "/provinces/{provinceCode}/cities_municipalities": {
+      "get": {
+        "tags": ["Provinces"],
+        "summary": "List cities and municipalities in a province (HTML)",
+        "operationId": "getProvinceCitiesMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/provinces/{provinceCode}/cities_municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Provinces"],
+        "summary": "List cities and municipalities in a province (JSON)",
+        "operationId": "getProvinceCitiesMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityMunicipalityList" },
@@ -743,10 +598,23 @@
         }
       }
     },
+    "/provinces/{provinceCode}/sub_municipalities": {
+      "get": {
+        "tags": ["Provinces"],
+        "summary": "List sub-municipalities in a province (HTML)",
+        "operationId": "getProvinceSubMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlSubMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/provinces/{provinceCode}/sub_municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Provinces"],
+        "summary": "List sub-municipalities in a province (JSON)",
+        "operationId": "getProvinceSubMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonSubMunicipalityList" },
@@ -754,10 +622,23 @@
         }
       }
     },
+    "/provinces/{provinceCode}/barangays": {
+      "get": {
+        "tags": ["Provinces"],
+        "summary": "List barangays in a province (HTML)",
+        "operationId": "getProvinceBarangaysHtml",
+        "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/provinces/{provinceCode}/barangays.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Provinces"],
+        "summary": "List barangays in a province (JSON)",
+        "operationId": "getProvinceBarangaysJson",
         "parameters": [{ "$ref": "#/components/parameters/provinceCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonBarangayList" },
@@ -765,20 +646,45 @@
         }
       }
     },
+    "/districts": {
+      "get": {
+        "tags": ["Districts"],
+        "summary": "List all districts (HTML)",
+        "operationId": "getDistrictsHtml",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlDistrictList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/districts.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Districts"],
+        "summary": "List all districts (JSON)",
+        "operationId": "getDistrictsJson",
         "responses": {
           "200": { "$ref": "#/components/responses/JsonDistrictList" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
+    "/districts/{districtCode}": {
+      "get": {
+        "tags": ["Districts"],
+        "summary": "Get a district by code (HTML)",
+        "operationId": "getDistrictHtml",
+        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlDistrict" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/districts/{districtCode}.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Districts"],
+        "summary": "Get a district by code (JSON)",
+        "operationId": "getDistrictJson",
         "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonDistrict" },
@@ -786,10 +692,23 @@
         }
       }
     },
+    "/districts/{districtCode}/cities": {
+      "get": {
+        "tags": ["Districts"],
+        "summary": "List cities in a district (HTML)",
+        "operationId": "getDistrictCitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/districts/{districtCode}/cities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Districts"],
+        "summary": "List cities in a district (JSON)",
+        "operationId": "getDistrictCitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityList" },
@@ -797,10 +716,23 @@
         }
       }
     },
+    "/districts/{districtCode}/municipalities": {
+      "get": {
+        "tags": ["Districts"],
+        "summary": "List municipalities in a district (HTML)",
+        "operationId": "getDistrictMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/districts/{districtCode}/municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Districts"],
+        "summary": "List municipalities in a district (JSON)",
+        "operationId": "getDistrictMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonMunicipalityList" },
@@ -808,10 +740,23 @@
         }
       }
     },
+    "/districts/{districtCode}/cities_municipalities": {
+      "get": {
+        "tags": ["Districts"],
+        "summary": "List cities and municipalities in a district (HTML)",
+        "operationId": "getDistrictCitiesMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/districts/{districtCode}/cities_municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Districts"],
+        "summary": "List cities and municipalities in a district (JSON)",
+        "operationId": "getDistrictCitiesMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityMunicipalityList" },
@@ -819,10 +764,23 @@
         }
       }
     },
+    "/districts/{districtCode}/sub_municipalities": {
+      "get": {
+        "tags": ["Districts"],
+        "summary": "List sub-municipalities in a district (HTML)",
+        "operationId": "getDistrictSubMunicipalitiesHtml",
+        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlSubMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/districts/{districtCode}/sub_municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Districts"],
+        "summary": "List sub-municipalities in a district (JSON)",
+        "operationId": "getDistrictSubMunicipalitiesJson",
         "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonSubMunicipalityList" },
@@ -830,10 +788,23 @@
         }
       }
     },
+    "/districts/{districtCode}/barangays": {
+      "get": {
+        "tags": ["Districts"],
+        "summary": "List barangays in a district (HTML)",
+        "operationId": "getDistrictBarangaysHtml",
+        "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/districts/{districtCode}/barangays.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Districts"],
+        "summary": "List barangays in a district (JSON)",
+        "operationId": "getDistrictBarangaysJson",
         "parameters": [{ "$ref": "#/components/parameters/districtCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonBarangayList" },
@@ -841,20 +812,45 @@
         }
       }
     },
+    "/municipalities": {
+      "get": {
+        "tags": ["Municipalities"],
+        "summary": "List all municipalities (HTML)",
+        "operationId": "getMunicipalitiesHtml",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Municipalities"],
+        "summary": "List all municipalities (JSON)",
+        "operationId": "getMunicipalitiesJson",
         "responses": {
           "200": { "$ref": "#/components/responses/JsonMunicipalityList" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
+    "/municipalities/{municipalityCode}": {
+      "get": {
+        "tags": ["Municipalities"],
+        "summary": "Get a municipality by code (HTML)",
+        "operationId": "getMunicipalityHtml",
+        "parameters": [{ "$ref": "#/components/parameters/municipalityCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlMunicipality" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/municipalities/{municipalityCode}.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Municipalities"],
+        "summary": "Get a municipality by code (JSON)",
+        "operationId": "getMunicipalityJson",
         "parameters": [{ "$ref": "#/components/parameters/municipalityCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonMunicipality" },
@@ -862,10 +858,23 @@
         }
       }
     },
+    "/municipalities/{municipalityCode}/barangays": {
+      "get": {
+        "tags": ["Municipalities"],
+        "summary": "List barangays in a municipality (HTML)",
+        "operationId": "getMunicipalityBarangaysHtml",
+        "parameters": [{ "$ref": "#/components/parameters/municipalityCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/municipalities/{municipalityCode}/barangays.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Municipalities"],
+        "summary": "List barangays in a municipality (JSON)",
+        "operationId": "getMunicipalityBarangaysJson",
         "parameters": [{ "$ref": "#/components/parameters/municipalityCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonBarangayList" },
@@ -873,20 +882,45 @@
         }
       }
     },
+    "/sub_municipalities": {
+      "get": {
+        "tags": ["Sub-Municipalities"],
+        "summary": "List all sub-municipalities (HTML)",
+        "operationId": "getSubMunicipalitiesHtml",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlSubMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/sub_municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Sub-Municipalities"],
+        "summary": "List all sub-municipalities (JSON)",
+        "operationId": "getSubMunicipalitiesJson",
         "responses": {
           "200": { "$ref": "#/components/responses/JsonSubMunicipalityList" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
+    "/sub_municipalities/{subMunicipalityCode}": {
+      "get": {
+        "tags": ["Sub-Municipalities"],
+        "summary": "Get a sub-municipality by code (HTML)",
+        "operationId": "getSubMunicipalityHtml",
+        "parameters": [{ "$ref": "#/components/parameters/subMunicipalityCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlSubMunicipality" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/sub_municipalities/{subMunicipalityCode}.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Sub-Municipalities"],
+        "summary": "Get a sub-municipality by code (JSON)",
+        "operationId": "getSubMunicipalityJson",
         "parameters": [{ "$ref": "#/components/parameters/subMunicipalityCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonSubMunicipality" },
@@ -894,10 +928,23 @@
         }
       }
     },
+    "/sub_municipalities/{subMunicipalityCode}/barangays": {
+      "get": {
+        "tags": ["Sub-Municipalities"],
+        "summary": "List barangays in a sub-municipality (HTML)",
+        "operationId": "getSubMunicipalityBarangaysHtml",
+        "parameters": [{ "$ref": "#/components/parameters/subMunicipalityCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/sub_municipalities/{subMunicipalityCode}/barangays.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Sub-Municipalities"],
+        "summary": "List barangays in a sub-municipality (JSON)",
+        "operationId": "getSubMunicipalityBarangaysJson",
         "parameters": [{ "$ref": "#/components/parameters/subMunicipalityCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonBarangayList" },
@@ -905,20 +952,45 @@
         }
       }
     },
+    "/cities": {
+      "get": {
+        "tags": ["Cities"],
+        "summary": "List all cities (HTML)",
+        "operationId": "getCitiesHtml",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/cities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Cities"],
+        "summary": "List all cities (JSON)",
+        "operationId": "getCitiesJson",
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityList" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
+    "/cities/{cityCode}": {
+      "get": {
+        "tags": ["Cities"],
+        "summary": "Get a city by code (HTML)",
+        "operationId": "getCityHtml",
+        "parameters": [{ "$ref": "#/components/parameters/cityCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCity" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/cities/{cityCode}.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Cities"],
+        "summary": "Get a city by code (JSON)",
+        "operationId": "getCityJson",
         "parameters": [{ "$ref": "#/components/parameters/cityCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCity" },
@@ -926,10 +998,23 @@
         }
       }
     },
+    "/cities/{cityCode}/barangays": {
+      "get": {
+        "tags": ["Cities"],
+        "summary": "List barangays in a city (HTML)",
+        "operationId": "getCityBarangaysHtml",
+        "parameters": [{ "$ref": "#/components/parameters/cityCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/cities/{cityCode}/barangays.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Cities"],
+        "summary": "List barangays in a city (JSON)",
+        "operationId": "getCityBarangaysJson",
         "parameters": [{ "$ref": "#/components/parameters/cityCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonBarangayList" },
@@ -937,20 +1022,45 @@
         }
       }
     },
+    "/cities_municipalities": {
+      "get": {
+        "tags": ["Cities & Municipalities"],
+        "summary": "List all cities and municipalities (HTML)",
+        "operationId": "getCitiesMunicipalitiesHtml",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityMunicipalityList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/cities_municipalities.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Cities & Municipalities"],
+        "summary": "List all cities and municipalities (JSON)",
+        "operationId": "getCitiesMunicipalitiesJson",
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityMunicipalityList" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
+    "/cities_municipalities/{cityOrMunicipalityCode}": {
+      "get": {
+        "tags": ["Cities & Municipalities"],
+        "summary": "Get a city or municipality by code (HTML)",
+        "operationId": "getCityOrMunicipalityHtml",
+        "parameters": [{ "$ref": "#/components/parameters/cityOrMunicipalityCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlCityMunicipality" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/cities_municipalities/{cityOrMunicipalityCode}.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Cities & Municipalities"],
+        "summary": "Get a city or municipality by code (JSON)",
+        "operationId": "getCityOrMunicipalityJson",
         "parameters": [{ "$ref": "#/components/parameters/cityOrMunicipalityCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonCityMunicipality" },
@@ -958,10 +1068,23 @@
         }
       }
     },
+    "/cities_municipalities/{cityOrMunicipalityCode}/barangays": {
+      "get": {
+        "tags": ["Cities & Municipalities"],
+        "summary": "List barangays in a city or municipality (HTML)",
+        "operationId": "getCityOrMunicipalityBarangaysHtml",
+        "parameters": [{ "$ref": "#/components/parameters/cityOrMunicipalityCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/cities_municipalities/{cityOrMunicipalityCode}/barangays.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Cities & Municipalities"],
+        "summary": "List barangays in a city or municipality (JSON)",
+        "operationId": "getCityOrMunicipalityBarangaysJson",
         "parameters": [{ "$ref": "#/components/parameters/cityOrMunicipalityCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonBarangayList" },
@@ -969,20 +1092,45 @@
         }
       }
     },
+    "/barangays": {
+      "get": {
+        "tags": ["Barangays"],
+        "summary": "List all barangays (HTML)",
+        "operationId": "getBarangaysHtml",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlBarangayList" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/barangays.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Barangays"],
+        "summary": "List all barangays (JSON)",
+        "operationId": "getBarangaysJson",
         "responses": {
           "200": { "$ref": "#/components/responses/JsonBarangayList" },
           "404": { "$ref": "#/components/responses/NotFound" }
         }
       }
     },
+    "/barangays/{barangayCode}": {
+      "get": {
+        "tags": ["Barangays"],
+        "summary": "Get a barangay by code (HTML)",
+        "operationId": "getBarangayHtml",
+        "parameters": [{ "$ref": "#/components/parameters/barangayCode" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/HtmlBarangay" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
     "/barangays/{barangayCode}.json": {
       "get": {
-        "tags": ["API JSON"],
-        "summary": "JSON content type",
+        "tags": ["Barangays"],
+        "summary": "Get a barangay by code (JSON)",
+        "operationId": "getBarangayJson",
         "parameters": [{ "$ref": "#/components/parameters/barangayCode" }],
         "responses": {
           "200": { "$ref": "#/components/responses/JsonBarangay" },
@@ -996,15 +1144,15 @@
       "islandGroupCode": {
         "name": "islandGroupCode",
         "in": "path",
-        "description": "Island group code",
+        "description": "Island group slug (`luzon`, `visayas`, `mindanao`)",
         "required": true,
-        "schema": { "type": "string" },
+        "schema": { "type": "string", "enum": ["luzon", "visayas", "mindanao"] },
         "example": "luzon"
       },
       "regionCode": {
         "name": "regionCode",
         "in": "path",
-        "description": "Region code",
+        "description": "9-digit or 10-digit PSGC Region code",
         "required": true,
         "schema": { "type": "string" },
         "example": "130000000"
@@ -1012,7 +1160,7 @@
       "provinceCode": {
         "name": "provinceCode",
         "in": "path",
-        "description": "Province code",
+        "description": "9-digit or 10-digit PSGC Province code",
         "required": true,
         "schema": { "type": "string" },
         "example": "012800000"
@@ -1020,7 +1168,7 @@
       "districtCode": {
         "name": "districtCode",
         "in": "path",
-        "description": "District code",
+        "description": "9-digit or 10-digit PSGC District code",
         "required": true,
         "schema": { "type": "string" },
         "example": "133900000"
@@ -1028,7 +1176,7 @@
       "municipalityCode": {
         "name": "municipalityCode",
         "in": "path",
-        "description": "Municipality code",
+        "description": "9-digit or 10-digit PSGC Municipality code",
         "required": true,
         "schema": { "type": "string" },
         "example": "012801000"
@@ -1036,7 +1184,7 @@
       "subMunicipalityCode": {
         "name": "subMunicipalityCode",
         "in": "path",
-        "description": "sub_municipality code",
+        "description": "9-digit or 10-digit PSGC Sub-Municipality code",
         "required": true,
         "schema": { "type": "string" },
         "example": "133901000"
@@ -1044,7 +1192,7 @@
       "cityCode": {
         "name": "cityCode",
         "in": "path",
-        "description": "City code",
+        "description": "9-digit or 10-digit PSGC City code",
         "required": true,
         "schema": { "type": "string" },
         "example": "012805000"
@@ -1052,7 +1200,7 @@
       "cityOrMunicipalityCode": {
         "name": "cityOrMunicipalityCode",
         "in": "path",
-        "description": "City or municipality code",
+        "description": "9-digit or 10-digit PSGC City or Municipality code",
         "required": true,
         "schema": { "type": "string" },
         "example": "012805000"
@@ -1060,7 +1208,7 @@
       "barangayCode": {
         "name": "barangayCode",
         "in": "path",
-        "description": "Barangay code",
+        "description": "9-digit or 10-digit PSGC Barangay code",
         "required": true,
         "schema": { "type": "string" },
         "example": "012805001"
@@ -1068,13 +1216,10 @@
     },
     "responses": {
       "NotFound": {
-        "description": "Page not found",
+        "description": "Resource not found",
         "content": {
           "text/html": {
-            "schema": {
-              "type": "string",
-              "example": "[]"
-            }
+            "schema": { "type": "string", "example": "[]" }
           }
         }
       },
@@ -1224,113 +1369,160 @@
       }
     },
     "schemas": {
+      "BaseLocation": {
+        "type": "object",
+        "required": ["code", "name", "islandGroupCode", "psgc10DigitCode"],
+        "properties": {
+          "code": { "type": "string", "example": "012800000" },
+          "name": { "type": "string", "example": "Ilocos Norte" },
+          "islandGroupCode": { "type": "string", "enum": ["luzon", "visayas", "mindanao"], "example": "luzon" },
+          "psgc10DigitCode": { "type": "string", "example": "0102800000" }
+        }
+      },
       "IslandGroup": {
         "type": "object",
+        "required": ["code", "name"],
         "properties": {
-          "code": { "type": "string", "example": "luzon" },
+          "code": { "type": "string", "enum": ["luzon", "visayas", "mindanao"], "example": "luzon" },
           "name": { "type": "string", "example": "Luzon" }
         }
       },
       "Region": {
-        "type": "object",
-        "properties": {
-          "code": { "type": "string", "example": "130000000" },
-          "name": { "type": "string", "example": "NCR" },
-          "regionName": { "type": "string", "example": "National Capital Region" },
-          "islandGroupCode": { "type": "string", "example": "luzon" },
-          "psgc10DigitCode": { "type": "string", "example": "1000000001" }
-        }
+        "allOf": [
+          { "$ref": "#/components/schemas/BaseLocation" },
+          {
+            "type": "object",
+            "required": ["regionName"],
+            "properties": {
+              "code": { "example": "130000000" },
+              "name": { "example": "NCR" },
+              "regionName": { "type": "string", "example": "National Capital Region" },
+              "psgc10DigitCode": { "example": "1300000000" }
+            }
+          }
+        ]
       },
       "Province": {
-        "type": "object",
-        "properties": {
-          "code": { "type": "string", "example": "012800000" },
-          "name": { "type": "string", "example": "Ilocos Norte" },
-          "regionCode": { "type": "string", "example": "010000000" },
-          "islandGroupCode": { "type": "string", "example": "luzon" }
-        }
+        "allOf": [
+          { "$ref": "#/components/schemas/BaseLocation" },
+          {
+            "type": "object",
+            "required": ["regionCode"],
+            "properties": {
+              "regionCode": { "type": "string", "example": "010000000" }
+            }
+          }
+        ]
       },
       "District": {
-        "type": "object",
-        "properties": {
-          "code": { "type": "string", "example": "133900000" },
-          "name": { "type": "string", "example": "First District" },
-          "regionCode": { "type": "string", "example": "130000000" },
-          "islandGroupCode": { "type": "string", "example": "luzon" },
-          "psgc10DigitCode": { "type": "string", "example": "1000000001" }
-        }
+        "allOf": [
+          { "$ref": "#/components/schemas/BaseLocation" },
+          {
+            "type": "object",
+            "required": ["regionCode"],
+            "properties": {
+              "code": { "example": "133900000" },
+              "name": { "example": "First District" },
+              "regionCode": { "type": "string", "example": "130000000" },
+              "psgc10DigitCode": { "example": "1380600000" }
+            }
+          }
+        ]
       },
       "Municipality": {
-        "type": "object",
-        "properties": {
-          "code": { "type": "string", "example": "013306000" },
-          "name": { "type": "string", "example": "Bangar" },
-          "oldName": { "type": "string", "example": "Espiritu" },
-          "districtCode": { "type": "string", "example": "010000000" },
-          "provinceCode": { "type": "string", "example": "010000000" },
-          "regionCode": { "type": "string", "example": "010000000" },
-          "islandGroupCode": { "type": "string", "example": "luzon" },
-          "psgc10DigitCode": { "type": "string", "example": "1000000001" },
-          "isCapital": { "type": "boolean", "example": true }
-        }
+        "allOf": [
+          { "$ref": "#/components/schemas/BaseLocation" },
+          {
+            "type": "object",
+            "required": ["regionCode", "isCapital"],
+            "properties": {
+              "code": { "example": "013306000" },
+              "name": { "example": "Bangar" },
+              "oldName": { "type": ["string", "null"], "example": "Espiritu" },
+              "districtCode": { "type": ["string", "null"], "example": null },
+              "provinceCode": { "type": ["string", "null"], "example": "013300000" },
+              "regionCode": { "type": "string", "example": "010000000" },
+              "isCapital": { "type": "boolean", "example": false }
+            }
+          }
+        ]
       },
       "SubMunicipality": {
-        "type": "object",
-        "properties": {
-          "code": { "type": "string", "example": "133911000" },
-          "name": { "type": "string", "example": "Paco" },
-          "oldName": { "type": "string", "example": "" },
-          "districtCode": { "type": "string", "example": "010000000" },
-          "provinceCode": { "type": "string", "example": "010000000" },
-          "regionCode": { "type": "string", "example": "130000000" },
-          "islandGroupCode": { "type": "string", "example": "luzon" },
-          "psgc10DigitCode": { "type": "string", "example": "1000000001" },
-        }
+        "allOf": [
+          { "$ref": "#/components/schemas/BaseLocation" },
+          {
+            "type": "object",
+            "required": ["regionCode"],
+            "properties": {
+              "code": { "example": "133911000" },
+              "name": { "example": "Paco" },
+              "oldName": { "type": ["string", "null"], "example": "" },
+              "districtCode": { "type": ["string", "null"], "example": "133900000" },
+              "provinceCode": { "type": ["string", "null"], "example": null },
+              "regionCode": { "type": "string", "example": "130000000" }
+            }
+          }
+        ]
       },
       "City": {
-        "type": "object",
-        "properties": {
-          "code": { "type": "string", "example": "072217000" },
-          "name": { "type": "string", "example": "City of Cebu" },
-          "oldName": { "type": "string", "example": "Espiritu" },
-          "provinceCode": { "type": "string", "example": "010000000" },
-          "districtCode": { "type": "string", "example": "010000000" },
-          "regionCode": { "type": "string", "example": "070000000" },
-          "islandGroupCode": { "type": "string", "example": "visayas" },
-          "psgc10DigitCode": { "type": "string", "example": "1000000001" }
-        }
+        "allOf": [
+          { "$ref": "#/components/schemas/BaseLocation" },
+          {
+            "type": "object",
+            "required": ["regionCode"],
+            "properties": {
+              "code": { "example": "072217000" },
+              "name": { "example": "City of Cebu" },
+              "oldName": { "type": ["string", "null"], "example": "" },
+              "provinceCode": { "type": ["string", "null"], "example": "072200000" },
+              "districtCode": { "type": ["string", "null"], "example": null },
+              "regionCode": { "type": "string", "example": "070000000" },
+              "islandGroupCode": { "example": "visayas" },
+              "psgc10DigitCode": { "example": "0730600000" }
+            }
+          }
+        ]
       },
       "CityMunicipality": {
-        "type": "object",
-        "properties": {
-          "code": { "type": "string", "example": "072217000" },
-          "name": { "type": "string", "example": "City of Cebu" },
-          "oldName": { "type": "string", "example": "Espiritu" },
-          "provinceCode": { "type": "string", "example": "010000000" },
-          "districtCode": { "type": "string", "example": "010000000" },
-          "regionCode": { "type": "string", "example": "070000000" },
-          "islandGroupCode": { "type": "string", "example": "visayas" },
-          "psgc10DigitCode": { "type": "string", "example": "1000000001" },
-          "isCapital": { "type": "boolean", "example": true },
-          "isCity": { "type": "boolean", "example": false },
-          "isMunicipality": { "type": "boolean", "example": true }
-        }
+        "allOf": [
+          { "$ref": "#/components/schemas/BaseLocation" },
+          {
+            "type": "object",
+            "required": ["regionCode", "isCapital", "isCity", "isMunicipality"],
+            "properties": {
+              "code": { "example": "072217000" },
+              "name": { "example": "City of Cebu" },
+              "oldName": { "type": ["string", "null"], "example": "" },
+              "provinceCode": { "type": ["string", "null"], "example": "072200000" },
+              "districtCode": { "type": ["string", "null"], "example": null },
+              "regionCode": { "type": "string", "example": "070000000" },
+              "islandGroupCode": { "example": "visayas" },
+              "isCapital": { "type": "boolean", "example": true },
+              "isCity": { "type": "boolean", "example": true },
+              "isMunicipality": { "type": "boolean", "example": false }
+            }
+          }
+        ]
       },
       "Barangay": {
-        "type": "object",
-        "properties": {
-          "code": { "type": "string", "example": "012805002" },
-          "name": { "type": "string", "example": "Baay" },
-          "oldName": { "type": "string", "example": "Caoayan" },
-          "subMunicipalityCode": { "type": "string", "example": "012805000" },
-          "cityCode": { "type": "string", "example": "012805000" },
-          "municipalityCode": { "type": "string", "example": "012805000" },
-          "districtCode": { "type": "string", "example": "012805000" },
-          "provinceCode": { "type": "string", "example": "012800000" },
-          "regionCode": { "type": "string", "example": "010000000" },
-          "psgc10DigitCode": { "type": "string", "example": "1000000001" },
-          "islandGroupCode": { "type": "string", "example": "visayas" }
-        }
+        "allOf": [
+          { "$ref": "#/components/schemas/BaseLocation" },
+          {
+            "type": "object",
+            "required": ["regionCode"],
+            "properties": {
+              "code": { "example": "012805002" },
+              "name": { "example": "Baay" },
+              "oldName": { "type": ["string", "null"], "example": "Caoayan" },
+              "subMunicipalityCode": { "type": ["string", "null"], "example": null },
+              "cityCode": { "type": ["string", "null"], "example": "012805000" },
+              "municipalityCode": { "type": ["string", "null"], "example": null },
+              "districtCode": { "type": ["string", "null"], "example": null },
+              "provinceCode": { "type": ["string", "null"], "example": "012800000" },
+              "regionCode": { "type": "string", "example": "010000000" }
+            }
+          }
+        ]
       }
     }
   }

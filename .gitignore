@@ -8,6 +8,7 @@ public/*.json
 !public/docs.json
 !public/manifest.json
 !public/*.html
+!public/src
 
 # Jest test coverage
 coverage/
