@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="dark-mode"> 
 <head>
-  <meta charset="UTF-8" class="dark-mode">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Interactive API documentation for the Open API for Philippine Standard Geographic Code (PSGC).">
 
@@ -25,19 +25,166 @@
     href="https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui.css"
     crossorigin="anonymous"
   />
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/swagger-ui-themes@3.0.1/themes/3.x/theme-newspaper.min.css"
-    crossorigin="anonymous"
-  />
 
   <style>
     html { box-sizing: border-box; overflow-y: scroll; }
     *, *:before, *:after { box-sizing: inherit; }
-    body { margin: 0; background: #fafafa; }
+    
+    body { 
+      margin: 0; 
+      background: #fafafa; 
+      transition: background-color 0.3s ease;
+    }
+
+    /* --- Dark Mode Overrides --- */
+    html.dark-mode body {
+      background: #1a1a1a;
+    }
+
+    html.dark-mode .swagger-ui {
+      filter: invert(88%) hue-rotate(180deg);
+      transition: filter 0.3s ease;
+    }
+
+    html.dark-mode .swagger-ui img,
+    html.dark-mode .swagger-ui .microlight {
+      filter: invert(100%) hue-rotate(180deg);
+    }
+
+    /* --- Color Blink / Pulse Keyframes --- */
+    @keyframes color-blink {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+        border-color: #3b82f6;
+      }
+      50% {
+        box-shadow: 0 0 16px rgba(16, 185, 129, 0.9);
+        border-color: #10b981;
+      }
+    }
+
+    /* Color-blind safe blink (Blue <-> Orange) */
+    @keyframes cb-color-blink {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(0, 114, 178, 0.8);
+        border-color: #0072B2;
+      }
+      50% {
+        box-shadow: 0 0 16px rgba(230, 159, 0, 0.95);
+        border-color: #E69F00;
+      }
+    }
+
+    @keyframes badge-blink {
+      0% { opacity: 1; }
+      100% { opacity: 0.78; filter: brightness(1.15); }
+    }
+
+    /* --- Floating Control Bar --- */
+    .accessibility-controls {
+      position: fixed;
+      top: 14px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      gap: 8px;
+    }
+
+    .acc-btn {
+      padding: 8px 14px;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 20px;
+      border: 2px solid #3b82f6;
+      background: #ffffff;
+      color: #1a1a1a;
+      animation: color-blink 2.5s infinite ease-in-out;
+      transition: transform 0.15s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .acc-btn:hover {
+      transform: scale(1.05);
+    }
+
+    html.dark-mode .acc-btn {
+      background: #262626;
+      color: #f5f5f5;
+    }
+
+    html.color-blind .acc-btn {
+      animation: cb-color-blink 2.5s infinite ease-in-out;
+    }
+
+    .acc-btn[aria-pressed="true"] {
+      outline: 2px dashed currentColor;
+      outline-offset: 2px;
+    }
+
+    .swagger-ui .opblock-summary-method {
+      animation: badge-blink 3s infinite alternate ease-in-out;
+    }
+
+    /* --- Color Blind Mode (Okabe-Ito High-Contrast Palette + Pattern Borders) --- */
+    html.color-blind .swagger-ui .opblock-get {
+      border-color: #0072B2 !important;
+      background: rgba(0, 114, 178, 0.1) !important;
+    }
+    html.color-blind .swagger-ui .opblock-get .opblock-summary-method {
+      background: #0072B2 !important; /* Strong Blue */
+      border: 2px solid #ffffff;
+    }
+
+    html.color-blind .swagger-ui .opblock-post {
+      border-color: #E69F00 !important;
+      border-style: dashed !important;
+      background: rgba(230, 159, 0, 0.12) !important;
+    }
+    html.color-blind .swagger-ui .opblock-post .opblock-summary-method {
+      background: #D55E00 !important; /* Vermilion / High-contrast Orange */
+      border: 2px dashed #ffffff;
+    }
+
+    html.color-blind .swagger-ui .opblock-put {
+      border-color: #CC79A7 !important;
+      border-style: dotted !important;
+      background: rgba(204, 121, 167, 0.12) !important;
+    }
+    html.color-blind .swagger-ui .opblock-put .opblock-summary-method {
+      background: #CC79A7 !important; /* Reddish Purple */
+      border: 2px dotted #ffffff;
+    }
+
+    html.color-blind .swagger-ui .opblock-delete {
+      border-color: #000000 !important;
+      border-width: 2px !important;
+      background: rgba(86, 180, 233, 0.15) !important;
+    }
+    html.color-blind .swagger-ui .opblock-delete .opblock-summary-method {
+      background: #111111 !important; /* High-contrast Charcoal/Black */
+      color: #F0E442 !important;      /* Bright Yellow text */
+      border: 2px double #F0E442;
+    }
+
+    /* Make links & focus rings unmistakable */
+    html.color-blind .swagger-ui a,
+    html.color-blind .swagger-ui .opblock-summary-path {
+      text-decoration: underline !important;
+      text-underline-offset: 3px;
+    }
   </style>
 </head>
 <body>
+  <div class="accessibility-controls">
+    <button id="cb-toggle" class="acc-btn" type="button" aria-pressed="false" aria-label="Toggle color blind mode">
+      👁️ Color Blind: Off
+    </button>
+    <button id="theme-toggle" class="acc-btn" type="button" aria-label="Toggle color theme">
+      ☀️ Light Mode
+    </button>
+  </div>
+
   <div id="swagger-ui"></div>
 
   <script src="https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui-bundle.js" crossorigin="anonymous" defer></script>
