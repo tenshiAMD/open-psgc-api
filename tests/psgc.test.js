@@ -192,6 +192,51 @@ describe("PSGC Transformer", () => {
       });
     });
 
+    test("checks status first then name for validating isCapital", () => {
+      const citiesAndMuns = fixJSONData({
+        jsonData: [
+          {
+            code: "012812000",
+            name: "CITY OF LAOAG (Capital)",
+            oldName: "",
+            geographicLevel: "City",
+            psgc10DigitCode: "0102812000"
+          },
+          {
+            code: "012812000",
+            name: "CITY OF LAOAG",
+            oldName: "",
+            geographicLevel: "City",
+            psgc10DigitCode: "0102812000",
+            status: "Capital"
+          },
+          {
+            code: "137404000",
+            name: "QUEZON CITY",
+            oldName: "",
+            geographicLevel: "City",
+            psgc10DigitCode: "1381300000",
+            status: "Pob."
+          },
+          {
+            code: "137404000",
+            name: "QUEZON CITY",
+            oldName: "",
+            geographicLevel: "City",
+            psgc10DigitCode: "1381300000"
+          }
+        ],
+        type: "cities_municipalities",
+        provincesPSGCCodes: ["012800000"],
+        districtsPSGCCodes: ["137400000"],
+      });
+
+      expect(citiesAndMuns[0].isCapital).toEqual(true);
+      expect(citiesAndMuns[1].isCapital).toEqual(true);
+      expect(citiesAndMuns[2].isCapital).toEqual(false);
+      expect(citiesAndMuns[3].isCapital).toEqual(false);
+    });
+
     test("applies Manila district cityCode fix and populates islandGroupCode on barangays", () => {
       const barangays = fixJSONData({
         jsonData: [

@@ -88,6 +88,11 @@ const normalizeCode = (data) => {
   return "";
 };
 
+const isCapital = R.anyPass([
+  R.pathSatisfies(R.both(R.is(String), R.test(/\bCapital\b/i)), ['status']),
+  R.pathSatisfies(R.both(R.is(String), R.test(/\s\(Capital\)$/)), ['name'])
+]);
+
 const fixJSONData = ({
   jsonData,
   type,
@@ -166,7 +171,7 @@ const fixJSONData = ({
           regionCode,
           islandGroupCode: selectIslandGroupCode(regionCode, psgc10DigitCode),
           psgc10DigitCode,
-          isCapital: R.test(/\s\(Capital\)$/, data.name),
+          isCapital: isCapital(data),
         };
       }, jsonData);
 
@@ -187,7 +192,7 @@ const fixJSONData = ({
           regionCode,
           islandGroupCode: selectIslandGroupCode(regionCode, psgc10DigitCode),
           psgc10DigitCode,
-          isCapital: R.test(/\s\(Capital\)$/, data.name),
+          isCapital: isCapital(data),
           isCity: geoLevel === "city",
           isMunicipality: geoLevel === "mun",
         };
