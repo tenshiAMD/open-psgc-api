@@ -8,9 +8,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'self';
-    script-src 'self' https://unpkg.com;
+    script-src 'self' https://unpkg.com https://static.cloudflareinsights.com;
     style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net;
-    connect-src 'self' https://unpkg.com https://cdn.jsdelivr.net;
+    connect-src 'self' https://unpkg.com https://cdn.jsdelivr.net https://cloudflareinsights.com;
     img-src 'self' data:;
     font-src 'self' data:;
     object-src 'none';
@@ -190,5 +190,8 @@
   <script src="https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui-bundle.js" crossorigin="anonymous" defer></script>
   <script src="https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui-standalone-preset.js" crossorigin="anonymous" defer></script>
   <script src="./src/swagger-init.js" defer></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9a27e963646471fa241120f3a91f834"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
